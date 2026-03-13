@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Website Development Options for Vincent Auction & Equipment</title>
+  <meta name="description" content="Custom website development options for Vincent Auction & Equipment - static, fast, no monthly fees."/>
+  <style>
+    :root {
+      --primary: #2c3e50;
+      --accent: #155724;
+      --light: #f9f9f9;
+      --gray: #f2f2f2;
+      --border: #ddd;
+      --highlight: #e8f4fd;
+      --offer-bg: #d4edda;
+      --offer-border: #c3e6cb;
+      --agencies-bg: #fff3cd;
+      --agencies-border: #ffeeba;
+      --tab-active: #3b82f6;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+      color: #333;
+      background-color: var(--light);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 1.5rem;
+      background: white;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      border-radius: 12px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    h1 {
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+      font-size: clamp(1.8rem, 5vw, 2.4rem);
+    }
+
+    h2 {
+      color: var(--primary);
+      font-size: clamp(1.6rem, 4.5vw, 2rem);
+      margin: 2rem 0 1rem;
+    }
+
+    h3 {
+      color: #1e3a8a;
+      margin: 1.2rem 0 0.6rem;
+      font-size: clamp(1.25rem, 3.5vw, 1.4rem);
+    }
+
+    /* Tabs for Comparison */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid var(--border);
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+    }
+
+    .tab-button {
+      padding: 0.8rem 1.5rem;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-bottom: none;
+      border-radius: 8px 8px 0 0;
+      cursor: pointer;
+      font-weight: 600;
+      color: #555;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .tab-button:hover {
+      background: #e2e8f0;
+    }
+
+    .tab-button.active {
+      background: white;
+      border-color: var(--border) var(--border) transparent;
+      color: var(--tab-active);
+      position: relative;
+      z-index: 1;
+    }
+
+    .tab-content {
+      display: none;
+      padding: 1.5rem;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 0 8px 8px 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .comparison-item {
+      display: flex;
+      flex-direction: column;
+      padding: 1rem;
+      background: var(--gray);
+      border-radius: 8px;
+    }
+
+    .comparison-item strong {
+      color: var(--primary);
+    }
+
+    .highlight .comparison-item {
+      background: var(--highlight);
+    }
+
+    .offer {
+      background-color: var(--offer-bg);
+      border: 1px solid var(--offer-border);
+      padding: 1.8rem;
+      border-radius: 10px;
+      margin: 2rem 0;
+    }
+
+    .offer h2 {
+      color: var(--accent);
+      margin-top: 0;
+    }
+
+    .page {
+      background: #f8f9fa;
+      padding: 1.2rem;
+      border-radius: 8px;
+      margin-bottom: 1.2rem;
+      border-left: 4px solid #3b82f6;
+    }
+
+    .time-estimate {
+      font-weight: 600;
+      color: #374151;
+      margin-top: 0.75rem;
+      font-size: 0.95rem;
+    }
+
+    .agencies {
+      background-color: var(--agencies-bg);
+      border: 1px solid var(--agencies-border);
+      padding: 1.8rem;
+      border-radius: 10px;
+      margin: 2rem 0;
+    }
+
+    .agency {
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #eee;
+    }
+
+    .agency:last-child {
+      border-bottom: none;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #eee;
+      color: #666;
+      font-size: 0.95rem;
+    }
+
+    .byline {
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .container {
+        margin: 1rem;
+        padding: 1.2rem;
+        border-radius: 8px;
+      }
+
+      .tabs {
+        flex-direction: row;
+        overflow-x: auto;
+        justify-content: flex-start;
+      }
+
+      .tab-button {
+        padding: 0.7rem 1.2rem;
+        font-size: 0.95rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      h1 { font-size: 1.8rem; }
+      h2 { font-size: 1.5rem; }
+      .offer, .agencies {
+        padding: 1.2rem;
+      }
+    }
+
+    @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+      body { font-weight: 400; }
+      h1, h2, h3 { font-weight: 600; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Website Development Options</h1>
+      <p>Prepared for Vincent Auction & Equipment – Martin, TN</p>
+    </header>
+
+    <section>
+      <h2>Your Website Goals</h2>
+      <p>From our conversation, you want a simple, professional static site that directs people to your AuctionTime profile for auctions, includes forms for consignment/equipment inquiries, and clearly shows what services you offer. The site won't need frequent updates—just a clean, fast, mobile-friendly marketing presence with tabs/sections for each service area.</p>
+    </section>
+
+    <section>
+      <h2>Comparison of Options</h2>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-button active" data-tab="agency" role="tab" aria-selected="true" aria-controls="tab-agency">Local Agency</button>
+        <button class="tab-button" data-tab="diy" role="tab" aria-selected="false" aria-controls="tab-diy">DIY Builder</button>
+        <button class="tab-button" data-tab="custom" role="tab" aria-selected="false" aria-controls="tab-custom">My Offer</button>
+      </div>
+
+      <div id="tab-agency" class="tab-content active" role="tabpanel">
+        <div class="comparison-grid">
+          <div class="comparison-item">
+            <strong>Platform/Approach</strong><br>WordPress
+          </div>
+          <div class="comparison-item">
+            <strong>Upfront Cost (Estimate)</strong><br>$2,000 – $5,000 one-time
+          </div>
+          <div class="comparison-item">
+            <strong>Monthly/Recurring Costs</strong><br>$75 – $150 (hosting + maintenance)
+          </div>
+          <div class="comparison-item">
+            <strong>Performance & UI</strong><br>Good, but can be slower/heavier
+          </div>
+          <div class="comparison-item">
+            <strong>Best For</strong><br>Easy dashboard for basic edits
+          </div>
+          <div class="comparison-item">
+            <strong>Drawbacks</strong><br>Ongoing fees, plugin updates, potential slowdowns
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-diy" class="tab-content" role="tabpanel">
+        <div class="comparison-grid">
+          <div class="comparison-item">
+            <strong>Platform/Approach</strong><br>Wix or Squarespace
+          </div>
+          <div class="comparison-item">
+            <strong>Upfront Cost (Estimate)</strong><br>$500 – $2,500 setup
+          </div>
+          <div class="comparison-item">
+            <strong>Monthly/Recurring Costs</strong><br>$16 – $49 (platform) + support
+          </div>
+          <div class="comparison-item">
+            <strong>Performance & UI</strong><br>Decent, template-driven
+          </div>
+          <div class="comparison-item">
+            <strong>Best For</strong><br>Quick self-edits
+          </div>
+          <div class="comparison-item">
+            <strong>Drawbacks</strong><br>Limited custom design, less speed/SEO control
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-custom" class="tab-content" role="tabpanel">
+        <div class="comparison-grid highlight">
+          <div class="comparison-item">
+            <strong>Platform/Approach</strong><br>SvelteKit + Vercel hosting
+          </div>
+          <div class="comparison-item">
+            <strong>Upfront Cost (Estimate)</strong><br>$2,400 – $3,600 (billed at $60/hour)
+          </div>
+          <div class="comparison-item">
+            <strong>Monthly/Recurring Costs</strong><br>$0 (Vercel free tier; Resend emails ~$0–$20/mo pay-per-use)
+          </div>
+          <div class="comparison-item">
+            <strong>Performance & UI</strong><br>Excellent — ultra-fast, modern, responsive, smooth UI
+          </div>
+          <div class="comparison-item">
+            <strong>Best For</strong><br>High-performance marketing site with no lock-in fees
+          </div>
+          <div class="comparison-item">
+            <strong>Drawbacks</strong><br>Major future changes handled by developer (optional hourly support available)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="offer">
+      <h2>My Custom Offer – $60 per Hour</h2>
+      <p>I'll build your 7-page static site using <strong>SvelteKit</strong> (lightweight, high-performance framework) hosted on <strong>Vercel</strong> (free forever for this traffic level, global CDN, automatic SSL). Forms will use <strong>Resend</strong> for reliable email delivery with almost no cost. The site will be fully custom to match your mockup and conversation needs.</p>
+
+      <p><strong>Rate:</strong> $60/hour (transparent time tracking)<br>
+      <strong>Estimated total time:</strong> 40–60 hours → <strong>$2,400 – $3,600</strong> (happy to cap at $3,200 if you prefer certainty)<br>
+      <strong>Timeline:</strong> 3–5 weeks depending on feedback rounds<br>
+      <strong>Included globally:</strong> Responsive/mobile design, navigation menu, footer with contact info & AuctionTime link, basic SEO, Google Analytics setup, domain configuration (vincent.auction primary + vincent.equipment redirect), deployment, 1 training/handover call, 30 days post-launch support.</p>
+
+      <h3>Detailed Page-by-Page Breakdown & Time Estimates</h3>
+
+      <div class="page">
+        <h3>1. Home (Landing Page – Matches mockup)</h3>
+        <p>Hero section with your logo & equipment photo, welcome text, service teasers, strong CTAs to AuctionTime.</p>
+        <p class="time-estimate">Estimated time: 10–14 hours</p>
+      </div>
+
+      <div class="page">
+        <h3>2. Auctions</h3>
+        <p>Description of auction types (online via AuctionTime, on-site, consignment), static photos/examples, big link to your AuctionTime profile, secondary CTA to Consignment page.</p>
+        <p class="time-estimate">Estimated time: 5–7 hours</p>
+      </div>
+
+      <div class="page">
+        <h3>3. Consignment</h3>
+        <p>Explanation of consignment process & benefits, "Submit Equipment" form (name, phone, email, description, optional photo attach via Resend), example images, testimonials if you provide text.</p>
+        <p class="time-estimate">Estimated time: 6–8 hours (includes form build & styling)</p>
+      </div>
+
+      <div class="page">
+        <h3>4. Evaluations</h3>
+        <p>Details on free evaluations (photo/on-site), process steps, "Request Evaluation" form (contact info + equipment details).</p>
+        <p class="time-estimate">Estimated time: 5–7 hours</p>
+      </div>
+
+      <div class="page">
+        <h3>5. Import/Export</h3>
+        <p>Overview of import/export services (logistics, customs, worldwide shipping), inquiry form for details.</p>
+        <p class="time-estimate">Estimated time: 4–6 hours</p>
+      </div>
+
+      <div class="page">
+        <h3>6. About Us</h3>
+        <p>Business story (family-owned in Martin, TN), values, location photo/map embed, contact teaser, AuctionTime link.</p>
+        <p class="time-estimate">Estimated time: 4–6 hours</p>
+      </div>
+
+      <div class="page">
+        <h3>7. Contact</h3>
+        <p>Full address (759 Old Salem Rd, Martin, TN 38237), phone (731) 819-1775, email, main contact form (name, phone, email, message), quick links to other pages & AuctionTime.</p>
+        <p class="time-estimate">Estimated time: 4–6 hours</p>
+      </div>
+
+      <p><strong>Total estimated range (including global elements):</strong> 40–60 hours → $2,400–$3,600</p>
+
+      <p>This approach gives you a fast, modern, professional site with zero ongoing hosting fees — perfect for your low-update needs and better performance than Wix or WordPress options.</p>
+    </section>
+
+    <section class="agencies">
+      <h2>Recommended Local Agencies to Shop Around</h2>
+      <p>Here are several West Tennessee options to get competing quotes. Feel free to share your mockup with them.</p>
+      
+      <div class="agency">
+        <strong>1796 Media</strong> (Martin, TN)<br>
+        Phone: (731) 819-1853<br>
+        Email: jordan@1796media.com<br>
+        Website: <a href="https://1796media.com/">1796media.com</a>
+      </div>
+      
+      <!-- ... other agencies remain the same ... -->
+      
+      <div class="agency">
+        <strong>Forever Communications (Digital Services)</strong> (Union City)<br>
+        Phone: (731) 885-1240<br>
+        Website: <a href="https://www.forevercom.com/digital/">forevercom.com/digital</a><br>
+        Contact: Jordan Taylor (jtaylor@forevercom.com)
+      </div>
+    </section>
+
+    <section>
+      <h2>Next Steps</h2>
+      <p>Get quotes from any agencies above if you'd like to compare. If this custom offer fits what you're looking for, just let me know and we can finalize scope, timeline, and any photos/text you want to provide.</p>
+    </section>
+
+    <div class="footer">
+      <p class="byline">Prepared by Roger Morris</p>
+      <p>Independent Web Developer – McKenzie, TN – March 2026</p>
+    </div>
+  </div>
+
+  <script>
+    // Simple tab functionality
+    document.querySelectorAll('.tab-button').forEach(button => {
+      button.addEventListener('click', () => {
+        // Remove active from all
+        document.querySelectorAll('.tab-button').forEach(btn => {
+          btn.classList.remove('active');
+          btn.setAttribute('aria-selected', 'false');
+        });
+        document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+        // Add active to clicked
+        button.classList.add('active');
+        button.setAttribute('aria-selected', 'true');
+        const tabId = button.getAttribute('data-tab');
+        document.getElementById(`tab-${tabId}`).classList.add('active');
+      });
+    });
+  </script>
+
+</body>
+</html>
